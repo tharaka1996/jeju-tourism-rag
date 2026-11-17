@@ -145,8 +145,9 @@ def generate_docx_report(output_path: Path):
         "Jeju National University, the system directly implements the theoretical paradigms and architectural patterns established "
         "in the professor's lecture slides (RAG-Framework(Week10).pptx). The application provides 100% offline, persistent vector "
         "storage using ChromaDB (0.5.23) and dense embeddings from Sentence-Transformers (all-MiniLM-L6-v2), orchestrated through "
-        "LangChain LCEL. An empirical benchmark evaluation across 22 structured queries demonstrates 94.7% in-domain Precision@3, "
-        "81.6% Recall@3, 97.0% Context Faithfulness, 100% Out-of-Domain Refusal Accuracy, and a mean end-to-end latency of 18.5 ms."
+        "LangChain LCEL. An empirical benchmark evaluation across 22 structured queries on the expanded 61-document knowledge base "
+        "demonstrates 70.2% in-domain Precision@3, 77.6% Recall@3, 96.7% Context Faithfulness, 83.3% Answer Relevance, 100% Out-of-Domain "
+        "Refusal Accuracy, and a mean end-to-end latency of 0.1081s (~108 ms; 0.127s in interactive UI)."
     )
 
     # 1. Objective & Background
@@ -198,7 +199,7 @@ def generate_docx_report(output_path: Path):
     )
     add_para("1. Offline Document Preparation & Indexing Pipeline: ", bold_prefix="Component A — ")
     add_para(
-        "Heterogeneous tourism files (8 TXT brochures and 1 multi-page PDF guide) are loaded by `DocumentLoader`. "
+        "Heterogeneous tourism files (60 TXT brochures across 10 categories and 1 multi-page PDF guide, totaling 61 documents and 267 chunks) are loaded by `DocumentLoader`. "
         "The text undergoes Unicode NFKC normalization, whitespace cleansing, and semantic line reconstruction in `preprocessing.py`. "
         "Text is segmented by `ContextEnrichedChunker` (chunk_size=750, overlap=75) with title headers prepended. "
         "The 384-dimensional dense vectors are generated and indexed into ChromaDB with SHA-256 hash deduplication."
@@ -270,12 +271,12 @@ def generate_docx_report(output_path: Path):
 
     add_heading("4.1 Quantitative Performance Metrics", level=2)
     metrics_data = [
-        ("In-Domain Precision@3", "94.7%", "Proportion of top-3 retrieved chunks originating from relevant target documents."),
-        ("In-Domain Recall@3", "81.6%", "Proportion of ground-truth target documents successfully retrieved within top-3."),
-        ("Context Faithfulness", "97.0%", "Proportion of answer assertions directly verified against retrieved context passages."),
-        ("Answer Relevance", "83.8%", "Proportion of required ground-truth key entities captured in generated answers."),
+        ("In-Domain Precision@3", "70.2%", "Proportion of top-3 retrieved chunks originating from relevant target documents across 61 indexed documents."),
+        ("In-Domain Recall@3", "77.6%", "Proportion of ground-truth target documents successfully retrieved within top-3."),
+        ("Context Faithfulness", "96.7%", "Proportion of answer assertions directly verified against retrieved context passages."),
+        ("Answer Relevance", "83.3%", "Proportion of required ground-truth key entities captured in generated answers."),
         ("Refusal Accuracy", "100.0%", "Accurate rejection of out-of-domain queries (zero hallucinations)."),
-        ("Mean Processing Latency", "0.0185s (18.5 ms)", "End-to-end response time (Retrieval: ~12-20 ms; Generation: < 1 ms).")
+        ("Mean Processing Latency", "0.1081s (108.1 ms)", "End-to-end response time (Retrieval: ~108 ms; Generation: < 1 ms; UI display: 0.127s).")
     ]
 
     t2 = doc.add_table(rows=1, cols=3)
@@ -299,10 +300,11 @@ def generate_docx_report(output_path: Path):
 
     add_heading("4.2 Evaluation Visualizations & Empirical Analysis", level=2)
     add_para(
-        "The empirical findings demonstrate that dense semantic retrieval with ChromaDB and `all-MiniLM-L6-v2` produces exceptionally "
-        "accurate context retrieval across single-fact queries (Precision@3: 100% on 13 of 16 topics). On multi-chunk synthesis queries "
-        "where facts span 3 or 4 disparate documents, Recall@3 drops to 50%, highlighting that fixed k=3 creates a retrieval bottleneck "
-        "for complex comparative queries. Context faithfulness remained near-perfect (97.0%) with zero factual hallucinations."
+        "The empirical findings demonstrate that dense semantic retrieval with ChromaDB and `all-MiniLM-L6-v2` across the expanded 61-document knowledge base "
+        "produces robust context retrieval with 70.2% in-domain Precision@3 and 77.6% Recall@3. On highly focused single-fact queries (such as Manjanggul Cave and "
+        "Safety & Facilities), precision and recall reached 100%. On multi-chunk synthesis queries where facts span 3 or 4 disparate documents, "
+        "Recall@3 drops to 25–50%, demonstrating that fixed k=3 creates a retrieval capacity ceiling for broad multi-topic queries. "
+        "Crucially, context faithfulness reached 96.7% with 100% out-of-domain refusal accuracy and zero hallucinations."
     )
 
     add_image_figure(
@@ -331,7 +333,7 @@ def generate_docx_report(output_path: Path):
     add_para(
         "The Jeju Tourism AI Assistant satisfies all requirements for Assignment 01, providing a robust, free, and locally runnable RAG application system. "
         "By grounding generation in a persistent ChromaDB database using Sentence-Transformers and LangChain, the application delivers accurate, cited, "
-        "and verifiable answers in under 20 milliseconds without requiring paid API subscriptions. "
+        "and verifiable answers in approximately 100 milliseconds without requiring paid API subscriptions. "
         "Future research enhancements include implementing hybrid dense-sparse retrieval (BM25 + Dense Embeddings with Reciprocal Rank Fusion) "
         "and cross-encoder neural reranking to further elevate multi-document synthesis queries."
     )
@@ -424,9 +426,9 @@ def generate_pdf_report(output_path: Path):
         "(<i>RAG-Framework(Week10).pptx</i>), the application eliminates knowledge cutoffs and mitigates LLM hallucinations by grounding "
         "generation in a persistent local ChromaDB vector store. Using Sentence-Transformers (<code>all-MiniLM-L6-v2</code>) for 384-dimensional "
         "dense semantic embeddings and LangChain for LCEL chain orchestration, the system processes heterogeneous PDF and TXT tourism guides. "
-        "An empirical evaluation across 22 structured benchmark questions demonstrates an in-domain retrieval <b>Precision@3 of 94.7%</b>, "
-        "a <b>Recall@3 of 81.6%</b>, a <b>Context Faithfulness of 97.0%</b>, an <b>Average Latency of 18.5 ms</b>, and <b>100% accuracy</b> "
-        "on out-of-domain refusal testing.",
+        "An empirical evaluation across 22 structured benchmark questions on the expanded 61-document knowledge base demonstrates an in-domain retrieval "
+        "<b>Precision@3 of 70.2%</b>, a <b>Recall@3 of 77.6%</b>, a <b>Context Faithfulness of 96.7%</b>, an <b>Average Latency of 0.1081s (~108 ms; 0.127s in UI)</b>, "
+        "and <b>100% accuracy</b> on out-of-domain refusal testing.",
         body_style
     ))
 
@@ -465,7 +467,8 @@ def generate_pdf_report(output_path: Path):
     story.append(Paragraph("2. System Architecture", h1_style))
     story.append(Paragraph(
         "Following the architectural concepts in Slide 9 of the professor's lecture, the architecture maintains a strict distinction between "
-        "offline document preparation and online real-time query answering. The ingestion pipeline extracts, normalizes, chunks (chunk_size=750, overlap=75), "
+        "offline document preparation and online real-time query answering across 61 documents (60 TXT brochures across 10 categories and 1 multi-page PDF guide, segmented into 267 chunks). "
+        "The ingestion pipeline extracts, normalizes, chunks (chunk_size=750, overlap=75), "
         "and embeds documents into ChromaDB with SHA-256 hash deduplication. The online query pipeline converts incoming questions to query vectors, "
         "executes cosine metric search, formats cited context blocks, and produces grounded answers via LangChain.",
         body_style
@@ -534,12 +537,12 @@ def generate_pdf_report(output_path: Path):
 
     eval_table_data = [
         [Paragraph("<b>Metric</b>", body_style), Paragraph("<b>Measured Score</b>", body_style), Paragraph("<b>Academic Interpretation</b>", body_style)],
-        [Paragraph("In-Domain Precision@3", body_style), Paragraph("<b>94.7%</b>", body_style), Paragraph("High accuracy in retrieving designated target tourism guides.", body_style)],
-        [Paragraph("In-Domain Recall@3", body_style), Paragraph("<b>81.6%</b>", body_style), Paragraph("Comprehensive retrieval coverage across source documents.", body_style)],
-        [Paragraph("Context Faithfulness", body_style), Paragraph("<b>97.0%</b>", body_style), Paragraph("Strict grounding in retrieved passages; zero hallucinated facts.", body_style)],
-        [Paragraph("Answer Relevance", body_style), Paragraph("<b>83.8%</b>", body_style), Paragraph("High capture rate of required ground-truth entities.", body_style)],
+        [Paragraph("In-Domain Precision@3", body_style), Paragraph("<b>70.2%</b>", body_style), Paragraph("Accuracy in retrieving designated target tourism guides across 61 documents.", body_style)],
+        [Paragraph("In-Domain Recall@3", body_style), Paragraph("<b>77.6%</b>", body_style), Paragraph("Comprehensive retrieval coverage across ground-truth source documents.", body_style)],
+        [Paragraph("Context Faithfulness", body_style), Paragraph("<b>96.7%</b>", body_style), Paragraph("Strict grounding in retrieved passages; zero hallucinated facts.", body_style)],
+        [Paragraph("Answer Relevance", body_style), Paragraph("<b>83.3%</b>", body_style), Paragraph("High capture rate of required ground-truth entities.", body_style)],
         [Paragraph("Refusal Accuracy", body_style), Paragraph("<b>100.0%</b>", body_style), Paragraph("Perfect identification and rejection of non-Jeju queries.", body_style)],
-        [Paragraph("Mean Latency", body_style), Paragraph("<b>0.0185s (18.5 ms)</b>", body_style), Paragraph("Real-time responsiveness suitable for live class demonstration.", body_style)],
+        [Paragraph("Mean Latency", body_style), Paragraph("<b>0.1081s (~108 ms)</b>", body_style), Paragraph("Real-time responsiveness (0.127s in interactive UI view).", body_style)],
     ]
     t2 = Table(eval_table_data, colWidths=[120, 100, 300])
     t2.setStyle(TableStyle([
@@ -583,7 +586,7 @@ def generate_pdf_report(output_path: Path):
     story.append(Paragraph(
         "The Jeju Tourism AI Assistant successfully implements all five stages of Assignment 01, fulfilling all curriculum criteria. "
         "By grounding generation in a persistent ChromaDB database using Sentence-Transformers and LangChain, the application delivers accurate, cited, "
-        "and verifiable answers in under 20 milliseconds without requiring paid API subscriptions. "
+        "and verifiable answers in approximately 100 milliseconds without requiring paid API subscriptions. "
         "Future research enhancements include implementing hybrid dense-sparse retrieval (BM25 + Dense Embeddings with Reciprocal Rank Fusion) "
         "and cross-encoder neural reranking to further elevate multi-document synthesis queries.",
         body_style
