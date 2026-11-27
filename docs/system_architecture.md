@@ -1,7 +1,7 @@
 # System Architecture & Technical Specification: Jeju Tourism AI Assistant
 
 **Author:** Master's Student in MIS, Jeju National University  
-**Course:** Project for Implementing RAG Applications System (Assignment 01)  
+**Course:** Project for Implementing RAG Applications System  
 **Academic Reference:** Week 10 Lecture Framework (`RAG-Framework(Week10).pptx`)
 
 ---

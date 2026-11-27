@@ -3,7 +3,7 @@
 **Application Name:** Jeju Tourism AI Assistant  
 **Author:** Master's Student in Management Information Systems (MIS)  
 **Institution:** Jeju National University (JNU)  
-**Course:** Project for Implementing RAG Applications System (Assignment 01)  
+**Course:** Project for Implementing RAG Applications System  
 **Submission Date:** December 2026  
 **Primary Lecture Reference:** `RAG-Framework(Week10).pptx` (JNU MIS Week 10)
 
@@ -258,7 +258,7 @@ The system was evaluated using four standard information retrieval and RAG metri
 ## 5. Conclusion & Future Work
 
 ### 5.1 Summary of Implementation
-The **Jeju Tourism AI Assistant** successfully fulfills all five stages of Assignment 01:
+The **Jeju Tourism AI Assistant** successfully fulfills all five stages of the RAG system:
 1. **Data Ingestion**: Multi-format ingestion of 8 official TXT documents and 1 compiled PDF document with metadata preservation.
 2. **Vector Indexing**: Construction of a persistent ChromaDB database housing 50 context-enriched dense chunks.
 3. **Retrieval**: Sub-20ms cosine similarity retrieval with confidence thresholding.

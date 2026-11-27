@@ -1,6 +1,6 @@
 """
 Jeju Tourism AI Assistant - Core Source Package.
-Implements the 5-stage RAG pipeline based on JNU MIS Week 10 framework.
+Implements the 5-stage RAG pipeline based on JNU MIS framework.
 """
 from .document_loader import DocumentLoader
 from .preprocessing import TextPreprocessor

@@ -1,5 +1,5 @@
 """
-Automated Academic Report Generator for Assignment 01.
+Automated Academic Report Generator.
 Produces both:
   1. Professional Microsoft Word (.docx) document
   2. Publication-quality PDF document (via ReportLab)
@@ -69,7 +69,7 @@ def generate_docx_report(output_path: Path):
     p_title.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_title.paragraph_format.space_before = Pt(0)
     p_title.paragraph_format.space_after = Pt(4)
-    run_title = p_title.add_run("Assignment 01: Project for Implementing RAG Applications System")
+    run_title = p_title.add_run("Project for Implementing RAG Applications System")
     run_title.font.name = 'Arial'
     run_title.font.size = Pt(20)
     run_title.font.bold = True
@@ -141,7 +141,7 @@ def generate_docx_report(output_path: Path):
     add_para(
         "This project report documents the design, architecture, implementation, and empirical evaluation of the "
         "'Jeju Tourism AI Assistant', a specialized Retrieval-Augmented Generation (RAG) system engineered for Jeju Island tourism. "
-        "Built to fulfill the academic requirements of Assignment 01 in the Master's program in Management Information Systems at "
+        "Built to fulfill the academic requirements in the Master's program in Management Information Systems at "
         "Jeju National University, the system directly implements the theoretical paradigms and architectural patterns established "
         "in the professor's lecture slides (RAG-Framework(Week10).pptx). The application provides 100% offline, persistent vector "
         "storage using ChromaDB (0.5.23) and dense embeddings from Sentence-Transformers (all-MiniLM-L6-v2), orchestrated through "
@@ -331,7 +331,7 @@ def generate_docx_report(output_path: Path):
     # 5. Conclusion & Future Work
     add_heading("5. Conclusion & Future Work", level=1)
     add_para(
-        "The Jeju Tourism AI Assistant satisfies all requirements for Assignment 01, providing a robust, free, and locally runnable RAG application system. "
+        "The Jeju Tourism AI Assistant satisfies all requirements for the project, providing a robust, free, and locally runnable RAG application system. "
         "By grounding generation in a persistent ChromaDB database using Sentence-Transformers and LangChain, the application delivers accurate, cited, "
         "and verifiable answers in approximately 100 milliseconds without requiring paid API subscriptions. "
         "Future research enhancements include implementing hybrid dense-sparse retrieval (BM25 + Dense Embeddings with Reciprocal Rank Fusion) "
@@ -407,11 +407,11 @@ def generate_pdf_report(output_path: Path):
     story = []
 
     # Title & Header
-    story.append(Paragraph("Assignment 01: Project for Implementing RAG Applications System", title_style))
+    story.append(Paragraph("Project for Implementing RAG Applications System", title_style))
     story.append(Paragraph(
         "<b>Jeju Tourism AI Assistant:</b> A Retrieval-Augmented Generation System for Jeju Island Tourism<br/>"
         "<b>Author:</b> Master's Student in MIS | <b>Institution:</b> Jeju National University (JNU)<br/>"
-        "<b>Course:</b> Project for Implementing RAG Applications System (Assignment 01)<br/>"
+        "<b>Course:</b> Project for Implementing RAG Applications System<br/>"
         "<b>Reference:</b> <i>RAG-Framework(Week10).pptx</i> | <b>Date:</b> December 2026",
         subtitle_style
     ))
@@ -584,7 +584,7 @@ def generate_pdf_report(output_path: Path):
     # Chapter 5 & References
     story.append(Paragraph("5. Conclusion & Future Work", h1_style))
     story.append(Paragraph(
-        "The Jeju Tourism AI Assistant successfully implements all five stages of Assignment 01, fulfilling all curriculum criteria. "
+        "The Jeju Tourism AI Assistant successfully implements all five stages of the RAG system, fulfilling all curriculum criteria. "
         "By grounding generation in a persistent ChromaDB database using Sentence-Transformers and LangChain, the application delivers accurate, cited, "
         "and verifiable answers in approximately 100 milliseconds without requiring paid API subscriptions. "
         "Future research enhancements include implementing hybrid dense-sparse retrieval (BM25 + Dense Embeddings with Reciprocal Rank Fusion) "

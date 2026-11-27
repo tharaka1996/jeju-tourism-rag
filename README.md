@@ -6,7 +6,7 @@
 [![License](https://img.shields.io/badge/License-Academic-lightgrey.svg)]()
 
 > **Master's Degree in Management Information Systems (MIS)**  
-> **Course:** Project for Implementing RAG Applications System (Assignment 01)  
+> **Course:** Project for Implementing RAG Applications System  
 > **Institution:** Jeju National University (JNU)  
 > **Primary Technical Reference:** Professor's Lecture Framework (`RAG-Framework(Week10).pptx`)
 

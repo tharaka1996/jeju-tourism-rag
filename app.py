@@ -1,7 +1,7 @@
 """
 Jeju Tourism AI Assistant - Streamlit Web Application
 A comprehensive Retrieval-Augmented Generation (RAG) system for Jeju Island Tourism.
-Assignment 01 - Master of Management Information Systems (MIS), Jeju National University.
+Master of Management Information Systems (MIS), Jeju National University.
 """
 # Linux SQLite override for ChromaDB on Streamlit Cloud
 try:
@@ -115,7 +115,6 @@ st.sidebar.markdown("""
 - **Institution:** Jeju National University (JNU)
 - **Program:** Master of Science in MIS
 - **Course:** Project for Implementing RAG Systems
-- **Assignment:** Assignment 01
 """)
 
 # Initialize Pipeline
@@ -153,7 +152,7 @@ with tabs[0]:
 
     st.divider()
 
-    st.subheader("📖 Theoretical Framework (Aligned with Lecture Week 10)")
+    st.subheader("📖 Theoretical Framework")
     st.markdown("""
     As covered in the **JNU MIS Week 10 Lecture (`RAG-Framework(Week10).pptx`)**, Retrieval-Augmented Generation (RAG) 
     overcomes the core limitations of standard Large Language Models (knowledge cutoffs, domain gaps, and hallucinations) 
